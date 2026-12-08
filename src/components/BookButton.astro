@@ -2,13 +2,12 @@
 import { site } from '../data/site';
 
 interface Props {
-  label?: string;
   size?: 'small' | 'large';
 }
 
-const { label = site.booking.label, size = 'small' } = Astro.props;
+const { size = 'small' } = Astro.props;
 ---
-<a class:list={['book', size]} href={site.booking.href}>{label}</a>
+<a class:list={['book', size]} href={site.booking.href}>{site.booking.label}</a>
 
 <style>
   .book {

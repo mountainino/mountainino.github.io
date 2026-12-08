@@ -16,7 +16,7 @@ export const site = {
   domain: 'mountainin.com',
   url: 'https://mountainin.com',
   phone: { display: '818.849.1441', href: 'tel:+18188491441' } satisfies Phone,
-  booking: { label: 'Book a 10-minute call', href: 'https://calendly.com/carefreeinv/10m' },
+  booking: { label: 'Book a Call', href: 'https://calendly.com/carefreeinv/10m' },
   description:
     'Mountain Innovation: hardware and software engineering, automation, and AI systems. Build on solid ground.',
   summary:
