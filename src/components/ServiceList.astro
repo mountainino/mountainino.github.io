@@ -12,7 +12,6 @@ const { services } = Astro.props;
     services.map((service) => (
       <li>
         <h3>{service.title}</h3>
-        <p class="muted">{service.description}</p>
       </li>
     ))
   }
@@ -34,7 +33,7 @@ const { services } = Astro.props;
     padding: var(--space-3);
   }
 
-  p {
+  h3 {
     margin: 0;
   }
 </style>

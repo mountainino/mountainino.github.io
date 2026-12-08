@@ -5,9 +5,7 @@ import { founder, legal, site } from '../../data/site';
 ---
 <BaseLayout title="Contact" description={`Call ${site.name} at ${site.phone.display}.`}>
   <header class="wrap page-head">
-    <p class="eyebrow">Contact</p>
-    <h1>Call us</h1>
-    <p class="muted">The fastest way to start a project is a phone call.</p>
+    <h1>Contact</h1>
   </header>
 
   <section class="wrap cards">
@@ -20,7 +18,7 @@ import { founder, legal, site } from '../../data/site';
     </article>
     <article class="card">
       <h2>{legal.parentName}</h2>
-      <p class="muted">{founder.name}, {founder.role.toLowerCase()}</p>
+      <p class="muted">{founder.name}, {founder.role}</p>
       <p><a href={founder.phone.href}>{founder.phone.display}</a></p>
       <p><a href={legal.parentUrl}>{new URL(legal.parentUrl).host}</a></p>
     </article>

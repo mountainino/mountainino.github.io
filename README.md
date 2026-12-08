@@ -9,7 +9,7 @@ Static [Astro](https://astro.build) site, deployed to GitHub Pages from
 
 ## Develop
 
-Requires Node 22.22 or newer (`.nvmrc`).
+Requires Node 22.22 or newer (`.nvmrc`); the floor is the engine requirement of the pinned Astro 7.4.1.
 
 ```bash
 npm ci

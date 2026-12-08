@@ -8,7 +8,6 @@ export interface Phone {
 
 export interface Service {
   title: string;
-  description: string;
 }
 
 export interface CredentialGroup {
@@ -40,52 +39,19 @@ export const legal = {
 
 export const services: { hardware: Service[]; software: Service[] } = {
   hardware: [
-    {
-      title: 'Hardware design & engineering',
-      description: 'Design and engineering of physical devices and systems.',
-    },
-    {
-      title: 'Auto, Boat, Drone & Robot engineering',
-      description: 'Engineering for vehicles, vessels, drones, and robots.',
-    },
-    {
-      title: 'High & low voltage systems engineering & provisioning',
-      description: 'Engineering and provisioning of high- and low-voltage power systems.',
-    },
-    {
-      title: 'Device automation & controls',
-      description: 'Automation and control systems for devices.',
-    },
-    {
-      title: 'Mobile fabrication: metalwork & carpentry',
-      description: 'Metalwork and carpentry, brought to the job.',
-    },
+    { title: 'Hardware design & engineering' },
+    { title: 'Auto, Boat, Drone & Robot engineering' },
+    { title: 'High & low voltage systems engineering & provisioning' },
+    { title: 'Device automation & controls' },
+    { title: 'Mobile fabrication: metalwork & carpentry' },
   ],
   software: [
-    {
-      title: 'Automation: Business, Devices, Media & more!',
-      description: 'Automating business processes, devices, media, and more.',
-    },
-    {
-      title: 'Home & Office automation',
-      description: 'Automation for homes and offices.',
-    },
-    {
-      title: 'AI Efficiency & Cost Reduction',
-      description: 'Making AI use more efficient and less costly.',
-    },
-    {
-      title: 'Local LLMs & agentic AI systems',
-      description: 'Locally run language models and agentic AI systems.',
-    },
-    {
-      title: 'Pro AV: Q-SYS & IT systems config',
-      description: 'Q-SYS professional AV and IT systems configuration.',
-    },
-    {
-      title: 'DevOps, infrastructure, and web apps',
-      description: 'DevOps, infrastructure, and web applications.',
-    },
+    { title: 'Automation: Business, Devices, Media & more!' },
+    { title: 'Home & Office automation' },
+    { title: 'AI Efficiency & Cost Reduction' },
+    { title: 'Local LLMs & agentic AI systems' },
+    { title: 'Pro AV: Q-SYS & IT systems config' },
+    { title: 'DevOps, infrastructure, and web apps' },
   ],
 };
 

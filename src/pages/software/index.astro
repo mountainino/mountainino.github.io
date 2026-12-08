@@ -3,16 +3,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServiceList from '../../components/ServiceList.astro';
 import CredentialList from '../../components/CredentialList.astro';
 import CallButton from '../../components/CallButton.astro';
-import { founder, services } from '../../data/site';
+import { founder, services, site } from '../../data/site';
 ---
 <BaseLayout
   title="Software services"
-  description="Automation, AI systems, Pro AV configuration, and the infrastructure underneath."
+  description={`${site.name} software: ${services.software.map((service) => service.title).join('; ')}`}
 >
   <header class="wrap page-head">
     <p class="eyebrow">Services</p>
     <h1>Software</h1>
-    <p class="muted">Automation, AI systems, Pro AV configuration, and the infrastructure underneath.</p>
   </header>
 
   <section class="wrap">
@@ -20,7 +19,7 @@ import { founder, services } from '../../data/site';
   </section>
 
   <section class="wrap section">
-    <h2>Experience behind it</h2>
+    <h2>Experienced</h2>
     <CredentialList groups={founder.experienced.software} />
     <p class="call"><CallButton size="large" label="Call" /></p>
   </section>

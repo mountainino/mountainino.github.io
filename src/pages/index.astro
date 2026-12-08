@@ -8,14 +8,12 @@ import { legal, services, site } from '../data/site';
 const pillars = [
   {
     href: '/hardware/',
-    eyebrow: 'Hardware',
-    heading: 'Built to work in the real world',
+    heading: 'Hardware',
     items: services.hardware,
   },
   {
     href: '/software/',
-    eyebrow: 'Software',
-    heading: 'Systems that run themselves',
+    heading: 'Software',
     items: services.software,
   },
 ];
@@ -43,9 +41,6 @@ const organization = {
       <Image src={logoOnDark} alt="" width={420} height={182} loading="eager" class="hero-logo" />
       <h1>{site.name}</h1>
       <p class="tagline accent">{site.tagline}</p>
-      <p class="lede">
-        Hardware and software engineering, automation, and AI systems, from the workbench to the server rack.
-      </p>
       <CallButton size="large" label="Call" />
     </div>
     <div class="ground" aria-hidden="true"></div>
@@ -56,12 +51,11 @@ const organization = {
       {
         pillars.map((pillar) => (
           <article class="pillar">
-            <p class="eyebrow">{pillar.eyebrow}</p>
             <h2>{pillar.heading}</h2>
             <ul>
               {pillar.items.map((item) => (<li>{item.title}</li>))}
             </ul>
-            <a class="more" href={pillar.href}>{pillar.eyebrow} services &rarr;</a>
+            <a class="more" href={pillar.href}>{pillar.heading} services &rarr;</a>
           </article>
         ))
       }
@@ -70,8 +64,7 @@ const organization = {
 
   <section class="section cta dark">
     <div class="wrap">
-      <h2>Let&rsquo;s build something solid.</h2>
-      <p class="muted">Tell us what you need built, automated, or fixed.</p>
+      <h2>{site.tagline}</h2>
       <CallButton size="large" label="Call" />
     </div>
   </section>
@@ -94,10 +87,6 @@ const organization = {
   .tagline {
     font-size: var(--step-2);
     font-weight: 600;
-  }
-
-  .lede {
-    font-size: var(--step-1);
     margin-bottom: var(--space-4);
   }
 
