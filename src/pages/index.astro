@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CallButton from '../components/CallButton.astro';
+import logoOnDark from '../assets/logo-on-dark.png';
+import { legal, services, site } from '../data/site';
+
+const pillars = [
+  {
+    href: '/hardware/',
+    eyebrow: 'Hardware',
+    heading: 'Built to work in the real world',
+    items: services.hardware,
+  },
+  {
+    href: '/software/',
+    eyebrow: 'Software',
+    heading: 'Systems that run themselves',
+    items: services.software,
+  },
+];
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  slogan: site.tagline,
+  url: site.url,
+  logo: new URL('/favicon.png', site.url).href,
+  telephone: site.phone.href.replace('tel:', ''),
+  parentOrganization: {
+    '@type': 'Organization',
+    name: legal.parentName,
+    url: legal.parentUrl,
+  },
+};
+---
+<BaseLayout title={site.name}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(organization)} />
+
+  <section class="hero dark">
+    <div class="wrap hero-inner">
+      <Image src={logoOnDark} alt="" width={420} height={182} loading="eager" class="hero-logo" />
+      <h1>{site.name}</h1>
+      <p class="tagline accent">{site.tagline}</p>
+      <p class="lede">
+        Hardware and software engineering, automation, and AI systems, from the workbench to the server rack.
+      </p>
+      <CallButton size="large" label="Call" />
+    </div>
+    <div class="ground" aria-hidden="true"></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap pillars">
+      {
+        pillars.map((pillar) => (
+          <article class="pillar">
+            <p class="eyebrow">{pillar.eyebrow}</p>
+            <h2>{pillar.heading}</h2>
+            <ul>
+              {pillar.items.map((item) => (<li>{item.title}</li>))}
+            </ul>
+            <a class="more" href={pillar.href}>{pillar.eyebrow} services &rarr;</a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section cta dark">
+    <div class="wrap">
+      <h2>Let&rsquo;s build something solid.</h2>
+      <p class="muted">Tell us what you need built, automated, or fixed.</p>
+      <CallButton size="large" label="Call" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-top: var(--space-5);
+  }
+
+  .hero-inner {
+    padding-bottom: var(--space-5);
+  }
+
+  .hero :global(.hero-logo) {
+    width: min(420px, 80%);
+    margin-bottom: var(--space-3);
+  }
+
+  .tagline {
+    font-size: var(--step-2);
+    font-weight: 600;
+  }
+
+  .lede {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-4);
+  }
+
+  .hero .ground {
+    padding-bottom: var(--space-3);
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  .pillar {
+    border: 3px solid var(--ink);
+    border-bottom-width: 10px;
+    padding: var(--space-4) var(--space-3);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pillar ul {
+    padding-left: 1.2rem;
+    margin: 0 0 var(--space-3);
+    flex: 1;
+  }
+
+  .pillar li {
+    margin-bottom: 0.35rem;
+  }
+
+  .pillar li::marker {
+    content: '▲  ';
+    font-size: 0.7em;
+  }
+
+  .more {
+    align-self: flex-start;
+    font-weight: 800;
+  }
+
+  .cta {
+    text-align: left;
+  }
+</style>

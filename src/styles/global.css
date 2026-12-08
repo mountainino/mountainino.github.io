@@ -1,0 +1,189 @@
+/* Mountain Innovation design tokens. Palette is the logo's three colours only:
+   black, white and summit yellow. Yellow never carries text on a light surface
+   (about 1.6:1); it is used on black, or as a background under black text. */
+:root {
+  --ink: #000000;
+  --paper: #ffffff;
+  --summit: #ffcc00;
+  --ink-muted: #444444; /* on paper: 9.7:1 */
+  --paper-muted: #bbbbbb; /* on ink: 10.6:1 */
+  --rule: #000000;
+
+  --font: 'Barlow', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: clamp(2rem, 4vw, 2.6rem);
+  --step-4: clamp(2.6rem, 7vw, 4.5rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+  --measure: 68ch;
+  --wrap: 72rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  font-weight: 800;
+  margin: 0 0 var(--space-2);
+}
+
+h1 {
+  font-size: var(--step-4);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+h2 {
+  font-size: var(--step-3);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+h3 {
+  font-size: var(--step-1);
+}
+
+p {
+  margin: 0 0 var(--space-2);
+  max-width: var(--measure);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: var(--summit);
+}
+
+:focus-visible {
+  outline: 3px solid var(--summit);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--ink);
+}
+
+main {
+  padding-bottom: var(--space-5);
+}
+
+/* A page that ends on a dark band runs straight into the dark footer. */
+main:has(> .dark:last-child) {
+  padding-bottom: 0;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--space-3), var(--wrap));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-5);
+}
+
+.dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.dark .muted {
+  color: var(--paper-muted);
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+/* Yellow accent text: only valid inside .dark. */
+.dark .accent {
+  color: var(--summit);
+}
+
+/* The logo's two slanted ground stripes, as a divider. */
+.ground {
+  display: grid;
+  gap: 6px;
+  padding-block: 0;
+}
+
+.ground::before,
+.ground::after {
+  content: '';
+  display: block;
+  height: 12px;
+  background: var(--summit);
+  clip-path: polygon(1.5% 0, 100% 0, 98.5% 100%, 0 100%);
+}
+
+.ground::after {
+  margin-right: 1.5%;
+}
+
+.ground::before {
+  margin-left: 1.5%;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -4rem;
+  padding: var(--space-1) var(--space-2);
+  background: var(--summit);
+  color: var(--ink);
+  font-weight: 800;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+.eyebrow {
+  font-size: var(--step--1);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-1);
+}
+
+.page-head {
+  padding-block: var(--space-5) var(--space-4);
+}
+
+.page-head p {
+  font-size: var(--step-1);
+}

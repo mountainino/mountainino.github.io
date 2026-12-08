@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import CallButton from './CallButton.astro';
+import { nav, site } from '../data/site';
+
+const current = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <Image src={logo} alt="" width={72} height={40} loading="eager" />
+      <span class="wordmark">Mountain<br />Innovation</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <CallButton />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 3px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding-block: var(--space-2);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    margin-right: auto;
+  }
+
+  .wordmark {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    font-size: 0.95rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    font-weight: 600;
+    text-decoration: none;
+    padding-block: 0.25rem;
+    border-bottom: 3px solid transparent;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    border-bottom-color: var(--ink);
+  }
+</style>

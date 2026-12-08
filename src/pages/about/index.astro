@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CredentialList from '../../components/CredentialList.astro';
+import { founder, legal, site } from '../../data/site';
+---
+<BaseLayout
+  title="About"
+  description={`${legal.statement} Founded by ${founder.name}.`}
+>
+  <header class="wrap page-head">
+    <p class="eyebrow">About</p>
+    <h1>{site.name}</h1>
+    <p class="muted">{legal.statement}</p>
+  </header>
+
+  <section class="wrap">
+    <p>{legal.note}</p>
+    <p>
+      Hardware and software work live under one roof here, so a project can go from the
+      workbench to the server rack without changing hands.
+    </p>
+    <p><a href={legal.parentUrl}>Visit {legal.parentName}</a></p>
+  </section>
+
+  <section class="section">
+    <div class="wrap founder">
+      <div>
+        <p class="eyebrow">Founder</p>
+        <h2>{founder.name}</h2>
+        <p class="title-line">{founder.titleLine}</p>
+        <p class="muted">{founder.role}</p>
+      </div>
+      <div class="groups">
+        <div>
+          <h3>Experienced</h3>
+          <CredentialList groups={[...founder.experienced.hardware, ...founder.experienced.software]} />
+        </div>
+        <div>
+          <h3>Certified</h3>
+          <CredentialList groups={founder.certified} />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .founder {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: var(--space-4);
+    border-top: 3px solid var(--ink);
+    padding-top: var(--space-4);
+  }
+
+  .title-line {
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+
+  .groups {
+    display: grid;
+    gap: var(--space-4);
+  }
+</style>

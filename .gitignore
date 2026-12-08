@@ -1,2 +1,7 @@
 # Anchor local state (worktrees, caches) — never commit
 var/
+
+# Astro site
+node_modules/
+dist/
+.astro/
