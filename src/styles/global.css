@@ -133,28 +133,12 @@ main:has(> .dark:last-child) {
   color: var(--summit);
 }
 
-/* The logo's two slanted ground stripes, as a divider. */
-.ground {
-  display: grid;
-  gap: 6px;
-  padding-block: 0;
-}
-
-.ground::before,
-.ground::after {
+/* A single thick ground line, as a divider. */
+.ground::before {
   content: '';
   display: block;
-  height: 12px;
+  height: 20px;
   background: var(--summit);
-  clip-path: polygon(1.5% 0, 100% 0, 98.5% 100%, 0 100%);
-}
-
-.ground::after {
-  margin-right: 1.5%;
-}
-
-.ground::before {
-  margin-left: 1.5%;
 }
 
 .skip-link {
