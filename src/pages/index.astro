@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CallButton from '../components/CallButton.astro';
+import BookButton from '../components/BookButton.astro';
 import logoOnDark from '../assets/logo-on-dark.png';
 import { legal, services, site } from '../data/site';
 
@@ -41,7 +41,7 @@ const organization = {
       <Image src={logoOnDark} alt="" width={420} height={182} loading="eager" class="hero-logo" />
       <h1>{site.name}</h1>
       <p class="tagline accent">{site.tagline}</p>
-      <CallButton size="large" label="Call" />
+      <BookButton size="large" />
     </div>
     <div class="ground" aria-hidden="true"></div>
   </section>
@@ -65,7 +65,7 @@ const organization = {
   <section class="section cta dark">
     <div class="wrap">
       <h2>{site.tagline}</h2>
-      <CallButton size="large" label="Call" />
+      <BookButton size="large" />
     </div>
   </section>
 </BaseLayout>

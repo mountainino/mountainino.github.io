@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServiceList from '../../components/ServiceList.astro';
 import CredentialList from '../../components/CredentialList.astro';
-import CallButton from '../../components/CallButton.astro';
+import BookButton from '../../components/BookButton.astro';
 import { founder, services, site } from '../../data/site';
 ---
 <BaseLayout
@@ -21,12 +21,12 @@ import { founder, services, site } from '../../data/site';
   <section class="wrap section">
     <h2>Experienced</h2>
     <CredentialList groups={founder.experienced.software} />
-    <p class="call"><CallButton size="large" label="Call" /></p>
+    <p class="book-cta"><BookButton size="large" /></p>
   </section>
 </BaseLayout>
 
 <style>
-  .call {
+  .book-cta {
     margin-top: var(--space-4);
   }
 </style>

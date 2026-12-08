@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
-import CallButton from './CallButton.astro';
+import BookButton from './BookButton.astro';
 import { nav, site } from '../data/site';
 
 const current = Astro.url.pathname;
@@ -25,7 +25,7 @@ const current = Astro.url.pathname;
         }
       </ul>
     </nav>
-    <CallButton />
+    <BookButton label="Book a call" />
   </div>
 </header>
 

@@ -23,7 +23,7 @@ npm run brand     # regenerate favicon, touch icon, OG image and the on-dark log
 
 | What | Where |
 |------|-------|
-| All names, phone numbers, services, founder credentials, legal-entity wording | `src/data/site.ts` |
+| All names, the phone number, booking link, services, founder credentials, legal-entity wording | `src/data/site.ts` |
 | Pages (`/`, `/hardware/`, `/software/`, `/about/`, `/contact/`, 404) | `src/pages/` |
 | Layout, header, footer, shared components | `src/layouts/`, `src/components/` |
 | Design tokens (black / white / `#FFCC00` only) | `src/styles/global.css` |

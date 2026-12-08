@@ -1,38 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CallButton from '../../components/CallButton.astro';
-import { founder, legal, site } from '../../data/site';
+import BookButton from '../../components/BookButton.astro';
+import { site } from '../../data/site';
 ---
-<BaseLayout title="Contact" description={`Call ${site.name} at ${site.phone.display}.`}>
+<BaseLayout
+  title="Contact"
+  description={`${site.booking.label} with ${site.name}, or phone ${site.phone.display}.`}
+>
   <header class="wrap page-head">
     <h1>Contact</h1>
   </header>
 
-  <section class="wrap cards">
+  <section class="wrap">
     <article class="card dark">
       <h2>{site.name}</h2>
       <p class="accent">{site.tagline}</p>
+      <p class="book-cta"><BookButton size="large" /></p>
       <p><a href={site.phone.href}>{site.phone.display}</a></p>
       <p><a href={site.url}>{site.domain}</a></p>
-      <CallButton size="large" label="Call" />
-    </article>
-    <article class="card">
-      <h2>{legal.parentName}</h2>
-      <p class="muted">{founder.name}, {founder.role}</p>
-      <p><a href={founder.phone.href}>{founder.phone.display}</a></p>
-      <p><a href={legal.parentUrl}>{new URL(legal.parentUrl).host}</a></p>
     </article>
   </section>
 </BaseLayout>
 
 <style>
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
-    gap: var(--space-4);
-  }
-
   .card {
+    max-width: 36rem;
     border: 3px solid var(--ink);
     border-bottom-width: 10px;
     padding: var(--space-4) var(--space-3);
@@ -40,5 +32,9 @@ import { founder, legal, site } from '../../data/site';
 
   .card h2 {
     font-size: var(--step-2);
+  }
+
+  .book-cta {
+    margin-block: var(--space-3);
   }
 </style>

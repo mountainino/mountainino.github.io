@@ -1,5 +1,5 @@
 // Single source of truth for brand, contact, legal-entity and service copy.
-// All wording comes from the Mountain Innovation business cards.
+// Service and brand wording comes from the Mountain Innovation business cards.
 
 export interface Phone {
   display: string;
@@ -21,6 +21,7 @@ export const site = {
   domain: 'mountainin.com',
   url: 'https://mountainin.com',
   phone: { display: '818.849.1441', href: 'tel:+18188491441' } satisfies Phone,
+  booking: { label: 'Book a 10-minute call', href: 'https://calendly.com/carefreeinv/10m' },
   description:
     'Mountain Innovation: hardware and software engineering, automation, and AI systems. Build on solid ground.',
 } as const;
@@ -59,7 +60,6 @@ export const founder = {
   name: 'Daniel Love',
   titleLine: 'Creator. Developer. Engineer.',
   role: `Owner of ${legal.parentName}`,
-  phone: { display: 'REDACTED', href: 'tel:REDACTED' } satisfies Phone,
   experienced: {
     hardware: [
       { area: 'AV', items: 'Camera Operator, Editor, FOH Engineer' },
