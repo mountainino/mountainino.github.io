@@ -19,6 +19,8 @@ export const site = {
   booking: { label: 'Book a 10-minute call', href: 'https://calendly.com/carefreeinv/10m' },
   description:
     'Mountain Innovation: hardware and software engineering, automation, and AI systems. Build on solid ground.',
+  summary:
+    'Hardware and software services: design and fabrication, power and controls, robotics and drones, AV production, automation, AI systems, DevOps and web development.',
 } as const;
 
 /**
@@ -30,7 +32,6 @@ export const legal = {
   parentName: 'Carefree Investments LLC',
   parentUrl: 'https://carefreeinv.com',
   statement: 'Mountain Innovation is a division of Carefree Investments LLC.',
-  note: 'Mountain Innovation started inside Carefree Investments LLC and is on its way to becoming its own company.',
 } as const;
 
 export const services: { hardware: Service[]; software: Service[] } = {
