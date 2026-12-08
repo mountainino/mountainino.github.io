@@ -1,5 +1,5 @@
 // Single source of truth for brand, contact, legal-entity and service copy.
-// Service and brand wording comes from the Mountain Innovation business cards.
+// Wording comes from the Mountain Innovation business cards.
 
 export interface Phone {
   display: string;
@@ -8,11 +8,6 @@ export interface Phone {
 
 export interface Service {
   title: string;
-}
-
-export interface CredentialGroup {
-  area: string;
-  items: string;
 }
 
 export const site = {
@@ -45,6 +40,10 @@ export const services: { hardware: Service[]; software: Service[] } = {
     { title: 'High & low voltage systems engineering & provisioning' },
     { title: 'Device automation & controls' },
     { title: 'Mobile fabrication: metalwork & carpentry' },
+    { title: 'Robotics: control systems, machine vision, LLM firewalls & drone payloads' },
+    { title: 'Drone operations (FAA Part 107)' },
+    { title: 'AV production: camera operation, video editing & FOH audio' },
+    { title: 'Solar mobile lab' },
   ],
   software: [
     { title: 'Automation: Business, Devices, Media & more!' },
@@ -53,34 +52,11 @@ export const services: { hardware: Service[]; software: Service[] } = {
     { title: 'Local LLMs & agentic AI systems' },
     { title: 'Pro AV: Q-SYS & IT systems config' },
     { title: 'DevOps, infrastructure, and web apps' },
+    { title: 'AI harness development, deterministic optimization & ontology definition' },
+    { title: 'AI on AMD ROCm' },
+    { title: 'Linux, Ansible & Azure AI Search' },
+    { title: 'PHP, Python, Drupal & WordPress development' },
   ],
-};
-
-export const founder = {
-  name: 'Daniel Love',
-  titleLine: 'Creator. Developer. Engineer.',
-  role: `Owner of ${legal.parentName}`,
-  experienced: {
-    hardware: [
-      { area: 'AV', items: 'Camera Operator, Editor, FOH Engineer' },
-      { area: 'Robotics', items: 'control systems, machine vision, LLM firewalls, drone payloads' },
-      { area: 'Power', items: 'high & low voltage systems engineering & provisioning' },
-      { area: 'Trades', items: 'welding, HVAC, landscaping, construction' },
-      { area: 'Fabrication', items: 'metalwork, carpentry, solar mobile lab' },
-    ],
-    software: [
-      { area: 'AI', items: 'Harness Dev, Deterministic Optimization, Ontology Definition' },
-      { area: 'Agents', items: 'local LLMs & orchestration' },
-      { area: 'DevOps', items: 'Linux, Ansible, Azure AI Search' },
-      { area: 'Media', items: 'video editing' },
-    ],
-  } satisfies Record<string, CredentialGroup[]>,
-  certified: [
-    { area: 'AV/IT', items: 'Q-SYS Level 1' },
-    { area: 'Drone', items: 'FAA Part 107' },
-    { area: 'AI', items: 'AMD ROCm' },
-    { area: 'Software', items: 'PHP, Drupal (Acquia), Python, WordPress' },
-  ] satisfies CredentialGroup[],
 };
 
 export const nav = [

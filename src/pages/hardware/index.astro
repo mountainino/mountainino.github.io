@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServiceList from '../../components/ServiceList.astro';
-import CredentialList from '../../components/CredentialList.astro';
 import BookButton from '../../components/BookButton.astro';
-import { founder, services, site } from '../../data/site';
+import { services, site } from '../../data/site';
 ---
 <BaseLayout
   title="Hardware services"
@@ -19,14 +18,12 @@ import { founder, services, site } from '../../data/site';
   </section>
 
   <section class="wrap section">
-    <h2>Experienced</h2>
-    <CredentialList groups={founder.experienced.hardware} />
     <p class="book-cta"><BookButton size="large" /></p>
   </section>
 </BaseLayout>
 
 <style>
   .book-cta {
-    margin-top: var(--space-4);
+    margin: 0;
   }
 </style>
