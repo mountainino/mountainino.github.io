@@ -7,14 +7,34 @@ Carefree Investments LLC.
 Static [Astro](https://astro.build) site, deployed to GitHub Pages from
 `mountainino/mountainino.github.io`.
 
-## Develop
+## View the site locally
 
-Requires Node 22.22 or newer (`.nvmrc`); the floor is the engine requirement of the pinned Astro 7.4.1.
+You need Node 22.22 or newer (`.nvmrc`); the floor is the engine requirement of the
+pinned Astro 7.4.1. Check yours with `node -v`.
+
+From the folder that contains `package.json`:
 
 ```bash
-npm ci
-npm run dev       # local dev server
+npm ci            # install dependencies (first time, and after they change)
+npm run dev       # start the local dev server
+```
+
+Open <http://localhost:4321/>. The page updates as you edit. Press `Ctrl+C` to stop.
+
+To see the site exactly as it will be deployed, build it and serve the result:
+
+```bash
 npm run build     # static build into dist/
+npm run preview   # serve dist/ at http://localhost:4321/
+```
+
+If a command returns to the prompt and leaves the server running in the background,
+stop it with `npx astro preview stop` or `npx astro dev stop`. If port 4321 is busy,
+use the address the command prints.
+
+## Other commands
+
+```bash
 npm run check     # astro check (types + templates)
 npm run brand     # regenerate favicon, touch icon, OG image and the on-dark logo
 ```
